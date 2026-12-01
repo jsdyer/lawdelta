@@ -3,3 +3,6 @@
 .grade.low{color:var(--red)}.unit-list{max-height:850px;overflow-y:auto;padding-right:3px}.unit{flex-shrink:0}
 
 .library-search{margin:1.4rem 0}.search-columns{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.search-result{padding:1rem 0;border-bottom:1px solid var(--line,#d9dfdb);overflow-wrap:anywhere}.search-result strong{display:block;margin-bottom:.5rem}.search-result button{text-align:left;white-space:normal}#catalogue-results,#watch-search-results{max-height:520px;overflow:auto}@media(max-width:700px){.search-columns{grid-template-columns:1fr}}
+
+.search-columns[hidden]{display:none}.comparison-intro{margin:32px 0 0}.comparison-intro>p{max-width:74ch}.library-search .toolbar{margin-top:16px}#starter-records{max-width:82ch;border-top:1px solid var(--line);padding-top:14px}#starter-records p:last-child{margin-bottom:0}
+.query-examples{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 .75rem}.query-examples button{padding:.4rem .8rem;color:var(--accent);background:var(--accentlight);border:1px solid var(--line);border-radius:6px}

@@ -1,5 +1,5 @@
 import {searchCatalogue,searchWatchlist} from './search.mjs';
-let catalogue=null;
+let catalogue;
 import {compareUnits,filterUnits,lineDiff,annotationState,unitCSV} from './model.mjs';
 import {$,el,link,formatDate,getJSON,capturePath,download,stat,evidence,fail} from './shared.mjs';
 let manifest,after,before=null,selected='foippa',visible=[],current=null;let token=0;const cache=new Map();
@@ -8,14 +8,24 @@ function render(){if(!after)return;$('#edition').textContent='Captured '+formatD
 function renderEvidence(doc){const box=$('#evidence');box.replaceChildren();const details=el('details');details.append(el('summary','Source evidence & effective-date annotations'));const body=el('div');const source=after.sources.find(s=>s.sha256===doc.raw_sha256);body.append(evidence([['Official document',link('Read on BC Laws',doc.official_url)],['Official XML',link('CiviX document endpoint',doc.source_url)],['Captured XML',source?link('Exact archived source','./data/'+source.archive_path):'Not supplied'],['Retrieved',formatDate(doc.retrieved_at)],['Last-Modified',source?.last_modified??'Not supplied by source'],['Raw SHA-256',doc.raw_sha256],['Normalization','Section numbers and schedule labels identify units. Formatting-only whitespace is ignored.'],['Royal assent',doc.source_metadata.assentedto??'Not supplied'],['Source effective',doc.source_metadata.effective??'Not supplied; not inferred from capture date'],['Licence',link('King’s Printer Licence – British Columbia',doc.licence_url)]]));body.append(el('hr',null,'divider'),el('h3','Document amendment metadata'));if(doc.effective_annotations.length){const list=el('ul',null,'annotation-list');for(const a of doc.effective_annotations){const li=el('li',`${a.effective} · ${a.regulation??'No regulation number'} · ${annotationState(a.effective,after.captured_at)}`);if(a.added)li.append(document.createTextNode(` · source added ${a.added}`));list.append(li);}body.append(list,el('p','These dates are copied from document-level amendment metadata. They are not attributed to individual section changes. Future dates are not evidence that a change is already effective.','notice'));}else body.append(el('p','This XML document provides no regulation amendment effective-date list. No dates have been inferred.','small muted'));details.append(body);box.append(details);}
 async function load(){const ticket=++token;const ai=Number($('#after').value),bv=$('#before').value;let bi=bv===''?-1:Number(bv);if(bi>=ai){bi=-1;$('#before').value='';}for(const option of $('#before').options)if(option.value!=='')option.disabled=Number(option.value)>=ai;const [a,b]=await Promise.all([getCapture(manifest.captures[ai].path),bi>=0?getCapture(manifest.captures[bi].path):null]);if(ticket!==token)return;after=a;before=b;render();}
 $('#search').addEventListener('input',render);$('#change-filter').addEventListener('change',render);$('#before').addEventListener('change',()=>load().catch(fail));$('#after').addEventListener('change',()=>load().catch(fail));$('#export').addEventListener('click',()=>current&&download(unitCSV(visible,current.title,before?.captured_at,after.captured_at),'lawdelta-sections.csv'));
-try{manifest=await getJSON('./data/manifest.json');manifest.captures.forEach((c,i)=>{for(const id of ['before','after']){const o=el('option',formatDate(c.captured_at));o.value=String(i);$('#'+id).append(o);}});$('#after').value=String(manifest.captures.length-1);$('#before').value=manifest.captures.length>1?String(manifest.captures.length-2):'';await load();}catch(error){fail(error);}
+
 
 function renderLibrarySearch(){
  const query=$('#library-query').value.trim();
+ $('#starter-records').hidden=Boolean(query);
+ $('#search-matches').hidden=!query;
  const found=searchCatalogue(catalogue?.records??[],query,$('#catalogue-kind').value);
  const units=searchWatchlist(after?.documents??[],query);
  $('#watch-search-date').textContent=after?'Full text in the selected later capture: '+formatDate(after.captured_at):'Waiting for a capture.';
- $('#library-status').textContent=catalogue?catalogue.records.length.toLocaleString()+' catalogue records captured '+formatDate(catalogue.captured_at)+'. '+(query?found.length+' title matches; '+units.length+' captured section matches. Showing up to 50 in each list.':'Enter words to search both collections.'):'The catalogue is unavailable; the captured privacy-law text can still be searched.';
+ if(catalogue){
+  const captured=catalogue.records.length.toLocaleString()+' catalogue records captured '+formatDate(catalogue.captured_at)+'. ';
+  $('#library-status').textContent=captured+(query?found.length+' title matches. '+(after?units.length+' captured section matches. Showing up to 50 in each list.':'Section search is loading.'):'Search by words in a title or catalogue path.');
+ }else if(catalogue===null){
+  $('#library-status').textContent='The catalogue could not load. Clear the search for direct BC Laws links or search the captured privacy-law text.';
+ }else if(query){
+  $('#library-status').textContent='Searching the saved catalogue…';
+ }
+
  $('#watch-search-results').replaceChildren();$('#catalogue-results').replaceChildren();
  for(const row of units.slice(0,50)){
   const card=el('article',null,'search-result'),button=el('button',row.unit.label+' · '+row.unit.heading,'button secondary');button.type='button';
@@ -26,5 +36,22 @@ function renderLibrarySearch(){
  if(query&&!units.length)$('#watch-search-results').append(el('p','No text matches in this four-law capture.','small'));
  if(query&&!found.length)$('#catalogue-results').append(el('p','No catalogue matches. Try fewer title words.','small'));
 }
+for(const button of document.querySelectorAll('[data-example-query]')){
+ button.addEventListener('click',()=>{
+  const query=$('#library-query');
+  query.value=button.dataset.exampleQuery;
+  $('#catalogue-kind').value='all';
+  renderLibrarySearch();
+  query.focus();
+ });
+ button.disabled=false;
+}
 $('#library-query').addEventListener('input',renderLibrarySearch);$('#catalogue-kind').addEventListener('change',renderLibrarySearch);
-try{catalogue=await getJSON('./data/catalogue.json');renderLibrarySearch();}catch{renderLibrarySearch();}
+getJSON('./data/catalogue.json').then(data=>{
+ catalogue=data;
+ renderLibrarySearch();
+}).catch(()=>{
+ catalogue=null;
+ renderLibrarySearch();
+});
+try{manifest=await getJSON('./data/manifest.json');manifest.captures.forEach((c,i)=>{for(const id of ['before','after']){const o=el('option',formatDate(c.captured_at));o.value=String(i);$('#'+id).append(o);}});$('#after').value=String(manifest.captures.length-1);$('#before').value=manifest.captures.length>1?String(manifest.captures.length-2):'';await load();}catch(error){fail(error);}

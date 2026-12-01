@@ -3,7 +3,7 @@
 A static reading room for dated captures of four British Columbia privacy laws. It compares section and schedule text across captures from the official BC Laws CiviX XML API. Runs at `https://coolcode.ca/lawdelta/`; all browser filtering and comparison stays local.
 
 <!-- coolcode:guide -->
-Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates; catalogue title matches do not add change history for other laws.
+Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates; catalogue title matches do not add change history for other laws.
 <!-- /coolcode:guide -->
 
 ## Exact watchlist

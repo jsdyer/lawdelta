@@ -24,11 +24,14 @@ def main():
                 errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/')
                 page.locator('#edition').filter(has_text='Captured').wait_for()
+                page.locator('#documents button').first.wait_for()
                 assert page.locator('#documents button').count()==4
                 page.locator('#library-status').filter(has_text='catalogue records').wait_for()
-                page.locator('#library-query').fill('consent')
+                page.locator('[data-example-query=consent]').click()
+                page.locator('#watch-search-results article').first.wait_for()
                 assert page.locator('#watch-search-results article').count()>0
-                page.locator('#library-query').fill('tenancy')
+                page.locator('[data-example-query="residential tenancy"]').click()
+                page.locator('#catalogue-results a').first.wait_for()
                 assert page.locator('#catalogue-results a').count()>0
                 page.locator('#library-query').fill('')
                 page.locator('#before').select_option('')

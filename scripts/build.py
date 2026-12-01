@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import datetime
 from html import escape
 import json
 from pathlib import Path
@@ -41,6 +42,31 @@ def metadata(root=ROOT):
     return tool
 
 
+def landing_values(root, history):
+    catalogue = json.loads((root / "data/catalogue.json").read_text(encoding="utf-8"))
+    summary = json.loads((root / "data/index.json").read_text(encoding="utf-8"))
+    latest = history["captures"][-1]
+    if summary["latest"] != latest["path"]:
+        raise ValueError("Capture summary and manifest disagree")
+
+    def time_label(stamp):
+        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).strftime("%b %d, %Y at %H:%M UTC")
+
+    catalogue_day = catalogue["captured_at"].split("T")[0]
+    total = len(catalogue["records"])
+    units = summary["record_count"]
+    context = f"The latest capture contains {units:,} sections and schedules."
+    if len(history["captures"]) > 1:
+        earlier = time_label(history["captures"][-2]["captured_at"])
+        changes = summary["change_count"]
+        context += f" Compared with {earlier}, the archive records {changes:,} section or schedule changes."
+    return {
+        "CATALOGUE_SUMMARY": f"{total:,} catalogue records captured {catalogue_day}. Search by words in a title or catalogue path.",
+        "CAPTURE_DATE": "Captured " + time_label(latest["captured_at"]),
+        "CAPTURE_SUMMARY": context,
+    }
+
+
 def build(root=ROOT):
     tool = metadata(root)
     history = manifest(root)
@@ -63,6 +89,8 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        for token, text in landing_values(root, history).items():
+            page = page.replace("{{" + token + "}}", escape(text))
         slug = tool["id"]
         on_coolcode = (
             slug != "coolcode-tool-template"
