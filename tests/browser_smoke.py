@@ -71,7 +71,14 @@ def main():
                 pending.pop().continue_()
                 page.unroute('**/data/federal/privacy-act.json')
                 page.locator('#hits-status').filter(has_text='matching sections').wait_for()
-                page.get_by_role('link',name='Section 27 · Protected information',exact=False).click()
+                chart = page.locator('#edition-chart')
+                assert chart.locator('details').first.locator('summary').is_visible()
+                chart.locator('summary').first.focus()
+                page.keyboard.press('Enter')
+                assert chart.locator('details').first.get_attribute('open') is None
+                page.keyboard.press('Enter')
+                assert chart.locator('details').first.get_attribute('open') is not None
+                page.locator('#section-links').get_by_role('link',name='Section 27 · Protected information',exact=False).click()
                 page.locator('#sources details').first.wait_for()
                 page.locator('#download').wait_for()
                 page.locator('#verdict').filter(has_text='Section wording changed').wait_for()

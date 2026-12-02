@@ -4,6 +4,7 @@ from html import escape as h
 import json
 
 from federal import LAW, XML
+from edition_chart import edition_chart
 
 
 def date_label(edition):
@@ -56,8 +57,8 @@ def build_federal(stage, tool):
         introduction = 'Choose a section to read its wording in two Justice Canada editions and see the differences.'
         if n:
             heading = texts[latest['sections'][n]][0][1]
-            title = f'Privacy Act section {n} history'
-            introduction = heading
+            title = f'Privacy Act section {n} history · {heading}'
+            introduction = f"Compare the wording of section {n} in selected editions published by Justice Canada."
             if n == '27':
                 before, after = (next(e for e in es if e['id'] == key) for key in ('2019-06-17','2019-06-21'))
             else:
@@ -80,14 +81,15 @@ def build_federal(stage, tool):
                 detail += f'<section><h3>{label} edition</h3><p>{h(date_label(edition))}</p><p><a href="{h(source_url(edition,n))}">Justice Canada · section {n}</a></p><details><summary>Read the full section</summary>'+''.join('<p>'+h(s)+'</p>' for s in text)+'</details></section>'
             detail += '</div><div class="query-examples"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="download" disabled>Download comparison JSON</button></div><p id="action-message" role="status"></p></section>'
         else:
-            detail = f'<section class="panel panel-body"><h2>What changed in section 27?</h2><p>Compare the June 17 and June 21, 2019 consolidations. The later version mentions professional secrecy of advocates and notaries and litigation privilege.</p><a href="{here}section-27/">Read the two versions of section 27</a></section>'
-        desc = ('Compare dated wording of section '+n+' of Canada’s federal Privacy Act and open both Justice Canada records.' if n else 'Find selected federal Privacy Act sections by number or text. Compare official point-in-time editions and a dated Justice Canada XML consolidation.')
+            detail = edition_chart(archive) + f'<section class="panel panel-body"><h2>What changed in section 27?</h2><p>Compare the June 17 and June 21, 2019 consolidations. The later version mentions professional secrecy of advocates and notaries and litigation privilege.</p><a href="{here}section-27/">Read the two versions of section 27</a></section>'
+        desc = (f'{heading}. Compare section {n} of Canada’s Privacy Act across dated Justice Canada editions, read the wording and open the original sources.'
+                if n else 'See which federal Privacy Act sections changed between saved editions. Explore the wording chart, compare two versions and open the official Justice Canada sources.')
         page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(title)} · Law Delta</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="{assets}style.css"><script type="module" src="{assets}federal.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="lawdelta" data-section="{n or ''}" data-root="{assets}"><header><div class="masthead"><a class="brand" href="{assets}">Law Delta</a><nav><a href="{here}">Federal Privacy Act</a> · <a href="https://coolcode.ca/">CoolCode</a></nav></div></header>
-<main><h1>{h(title)}</h1><p class="intro">{h(introduction)}</p><p>{h(coverage)}</p>{detail if n else form}{form if n else detail}
+<main><h1>{h(title)}</h1><p class="intro">{h(introduction)}</p><p>{h(coverage)}</p>{detail}{form}
 <section class="privacy"><div><h2>How to read the dates</h2><p>Archived date ranges describe whole-Act consolidations. A change between two selected texts does not establish when every word came into force. The current-to date comes from the saved XML. A retrieval time records when Law Delta read the source.</p></div>
 <div><h2>Official sources</h2><p><a href="{LAW}PITIndex.html">Justice Canada’s complete previous-versions index</a> · <a href="{XML}">Privacy Act XML</a></p><p>English text reproduced from Justice Canada, with spacing normalized. Marginal notes and numbered provisions appear together. Amendment citations, schedules and the remaining sections are available in the official editions. This comparison is an unofficial reading aid.</p></div></section></main></body></html>'''
         (folder/'index.html').write_text(page)
