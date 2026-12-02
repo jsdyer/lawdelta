@@ -77,7 +77,8 @@ if (typeof document !== 'undefined') {
     if (!number) return;
     let record;
     const earlier = $('#earlier'), later = $('#later');
-    const params = new URL(location.href).searchParams;
+    const panels = [...document.querySelectorAll('.edition-alternative, .edition-default')];
+    const defaultPanel = document.querySelector('.edition-default');
     function update(changeUrl) {
       $('#action-message').textContent = '';
       try {
@@ -106,9 +107,18 @@ if (typeof document !== 'undefined') {
       const url = new URL(location.href);
       url.searchParams.set('from', earlier.value);
       url.searchParams.set('to', later.value);
+      const panel = panels.find(p => p.dataset.from === earlier.value && p.dataset.to === later.value);
+      url.hash = panel?.id || '';
       return url;
     }
-    for (const [key, field] of [['from',earlier], ['to',later]]) if (params.has(key)) field.value = params.get(key);
+    function readLocation() {
+      const url = new URL(location.href);
+      const panel = panels.find(p => '#' + p.id === url.hash) || defaultPanel;
+      earlier.value = url.searchParams.get('from') ?? panel.dataset.from;
+      later.value = url.searchParams.get('to') ?? panel.dataset.to;
+      update(false);
+    }
+    window.addEventListener('hashchange', readLocation);
     earlier.onchange = later.onchange = () => update(true);
     $('#copy').onclick = async () => {
       if (!record) return;
@@ -123,7 +133,8 @@ if (typeof document !== 'undefined') {
       link.download = 'privacy-act-section-'+number+'-'+earlier.value+'-'+later.value+'.json';
       link.click(); setTimeout(() => URL.revokeObjectURL(link.href),1000);
     };
-    update(false);
+    readLocation();
+    document.body.classList.add('edition-interactive');
   }
   init().catch(error => { $('#hits-status').textContent = error.message; });
 }

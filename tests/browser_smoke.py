@@ -12,6 +12,42 @@ ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
+def check_chart_destinations(browser, base, javascript):
+    context = browser.new_context(java_script_enabled=javascript, viewport={'width':390,'height':844})
+    page = context.new_page()
+    examples = [
+        ('8', '2019-06-21', '2022-10-01', 'the government of a foreign state'),
+        ('8', '2022-10-01', '2023-09-01', 'the Whitecap Dakota Government'),
+        ('27', '2019-06-17', '2019-06-21', 'litigation privilege'),
+        ('72', '2019-06-17', '2019-06-21', None),
+    ]
+    for number, earlier, later, wording in examples:
+        page.goto(base)
+        page.get_by_role('link', name='Explore the edition chart').click()
+        chart = page.locator('#edition-chart')
+        link = chart.locator(f'a[href*="section-{number}/?from={earlier}&to={later}"]')
+        row = link.locator('xpath=ancestor::details')
+        if row.get_attribute('open') is None:
+            row.locator('summary').click()
+        link.click()
+        if javascript:
+            page.wait_for_selector('body.edition-interactive')
+        panel = page.locator('.edition-alternative:visible, .edition-default:visible')
+        assert panel.count() == 1, (number, earlier, later)
+        assert page.get_by_role('heading', name='Section wording changed').count() == 1
+        additions = panel.locator('p.f-add').all_text_contents()
+        assert additions
+        if wording:
+            assert any(wording in paragraph for paragraph in additions), (number, earlier, later)
+        source_links = panel.locator('.edition-sources section > p a')
+        assert source_links.count() == 2
+        for index, day in enumerate((earlier, later)):
+            assert source_links.nth(index).get_attribute('href').endswith(day.replace('-', '') + f'/P1TT3xt3.html#s-{number}')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.locator('link[rel="canonical"]').get_attribute('href').endswith(f'/section-{number}/')
+    context.close()
+
+
 def main():
     shots=ROOT/'browser-checks';shots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
@@ -102,6 +138,9 @@ def main():
                 assert page.locator('#download').is_disabled()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors,errors
+                base = f'http://127.0.0.1:{server.server_port}/{ROOT.name}/'
+                for javascript in [False, True]:
+                    check_chart_destinations(browser, base, javascript)
                 browser.close()
         finally: server.shutdown()
     print('Browser checks passed: subpath, real data, filters, export, safe text, desktop and mobile')

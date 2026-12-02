@@ -4,7 +4,7 @@ from html import escape as h
 import json
 
 from federal import LAW, XML
-from edition_chart import edition_chart
+from edition_chart import edition_chart, pair_anchor, when, wording
 
 
 def date_label(edition):
@@ -18,8 +18,44 @@ def source_url(edition, number):
     return edition['source']+'#s-'+number if edition['kind']=='historical' else LAW+'section-'+number+'.html'
 
 
-def row_text(rows):
-    return [text for kind,text in rows]
+def comparison_panel(archive, number, before, after, *, interactive):
+    a, b = (wording(archive, edition, number) for edition in (before, after))
+    anchor = h(pair_anchor(before, after), quote=True)
+    mode = 'edition-default' if interactive else 'edition-alternative'
+    panel = [f'<section class="panel panel-body {mode}" id="{anchor}" data-from="{h(before["id"])}" data-to="{h(after["id"])}">']
+    if interactive:
+        panel.append('<h2>Compare editions</h2><div class="toolbar">')
+        for field, selected in [('earlier', before), ('later', after)]:
+            panel.append(f'<label>{field.title()} edition<select id="{field}">')
+            for edition in archive['editions']:
+                option = ' selected' if edition['id'] == selected['id'] else ''
+                panel.append(f'<option value="{h(edition["id"])}"{option}>{h(date_label(edition))}</option>')
+            panel.append('</select></label>')
+        panel.append('</div><p id="edition-warning" role="status"></p>')
+    else:
+        panel.append(f'<h2>Compare editions</h2><p>{h(when(before))} to {h(when(after))}</p>')
+    verdict = 'Section wording changed' if a != b else 'Same section wording in both editions'
+    verdict_id, diff_id, sources_id = (' id="verdict"', ' id="diff"', ' id="sources"') if interactive else ('', '', '')
+    panel.append(f'<h3{verdict_id}>{verdict}</h3><div{diff_id}>')
+    for tag, a1, a2, b1, b2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag in ('replace', 'delete'):
+            panel.extend('<p class="f-remove"><strong>Earlier</strong> '+h(s)+'</p>' for s in a[a1:a2])
+        if tag in ('replace', 'insert'):
+            panel.extend('<p class="f-add"><strong>Later</strong> '+h(s)+'</p>' for s in b[b1:b2])
+    panel.append(f'</div><div{sources_id} class="search-columns edition-sources">')
+    for label, edition, paragraphs in [('Earlier', before, a), ('Later', after, b)]:
+        panel.append(f'<section><h3>{label} edition</h3><p>{h(date_label(edition))}</p>'
+                     f'<p><a href="{h(source_url(edition, number))}">Justice Canada · section {number}</a></p>'
+                     '<details><summary>Read the full section</summary>')
+        panel.extend('<p>'+h(s)+'</p>' for s in paragraphs)
+        panel.append('</details></section>')
+    panel.append('</div>')
+    if interactive:
+        panel.append('<div class="query-examples"><button type="button" id="copy" disabled>Copy comparison link</button>'
+                     '<button type="button" id="download" disabled>Download comparison JSON</button></div>'
+                     '<p id="action-message" role="status"></p>')
+    panel.append('</section>')
+    return ''.join(panel)
 
 
 def build_federal(stage, tool):
@@ -63,23 +99,12 @@ def build_federal(stage, tool):
                 before, after = (next(e for e in es if e['id'] == key) for key in ('2019-06-17','2019-06-21'))
             else:
                 before, after = next(((a,b) for a,b in reversed(list(zip(es,es[1:]))) if a['sections'][n]!=b['sections'][n]), (es[0],latest))
-            def select(id, value):
-                opts = ''.join(f'<option value="{h(e["id"])}"'+(' selected' if e['id']==value else '')+'>'+h(date_label(e))+'</option>' for e in es)
-                return f'<label>{id.title()} edition<select id="{id}">{opts}</select></label>'
-            detail = '<section class="panel panel-body"><h2>Compare editions</h2><div class="toolbar">'+select('earlier',before['id'])+select('later',after['id'])+'</div><p id="edition-warning" role="status"></p>'
-            a, b = (row_text(texts[e['sections'][n]]) for e in (before,after))
-            changed = a!=b
-            detail += '<h3 id="verdict">'+('Section wording changed' if changed else 'Same section wording in both editions')+'</h3><div id="diff">'
-            for tag, a1,a2,b1,b2 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
-                if tag in ('replace','delete'):
-                    detail += ''.join('<p class="f-remove"><strong>Earlier</strong> '+h(s)+'</p>' for s in a[a1:a2])
-                if tag in ('replace','insert'):
-                    detail += ''.join('<p class="f-add"><strong>Later</strong> '+h(s)+'</p>' for s in b[b1:b2])
-            detail += '</div><div id="sources" class="search-columns">'
-            for label, edition in [('Earlier',before),('Later',after)]:
-                text = row_text(texts[edition['sections'][n]])
-                detail += f'<section><h3>{label} edition</h3><p>{h(date_label(edition))}</p><p><a href="{h(source_url(edition,n))}">Justice Canada · section {n}</a></p><details><summary>Read the full section</summary>'+''.join('<p>'+h(s)+'</p>' for s in text)+'</details></section>'
-            detail += '</div><div class="query-examples"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="download" disabled>Download comparison JSON</button></div><p id="action-message" role="status"></p></section>'
+            # Print the chart's other changed pairs at their own fragment targets.
+            panels = [comparison_panel(archive, n, a, b, interactive=False)
+                      for a, b in zip(es, es[1:])
+                      if (a, b) != (before, after) and wording(archive, a, n) != wording(archive, b, n)]
+            panels.append(comparison_panel(archive, n, before, after, interactive=True))
+            detail = ''.join(panels)
         else:
             detail = edition_chart(archive) + f'<section class="panel panel-body"><h2>What changed in section 27?</h2><p>Compare the June 17 and June 21, 2019 consolidations. The later version mentions professional secrecy of advocates and notaries and litigation privilege.</p><a href="{here}section-27/">Read the two versions of section 27</a></section>'
         desc = (f'{heading}. Compare section {n} of Canada’s Privacy Act across dated Justice Canada editions, read the wording and open the original sources.'

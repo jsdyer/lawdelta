@@ -14,6 +14,10 @@ def wording(archive, edition, section):
     return [text for _, text in archive['texts'][edition['sections'][section]]]
 
 
+def pair_anchor(earlier, later):
+    return f'editions-{earlier["id"]}--{later["id"]}'
+
+
 def edition_chart(archive, prefix='./'):
     sections = archive['sections']
     editions = archive['editions']
@@ -30,7 +34,7 @@ def edition_chart(archive, prefix='./'):
             marks.append(f'<span class="edition-mark {name}">{escape(number)}</span>')
             if changed:
                 query = urlencode({'from': earlier['id'], 'to': later['id']})
-                link = f'{prefix}section-{escape(number)}/?{escape(query, quote=True)}'
+                link = f'{prefix}section-{escape(number)}/?{escape(query, quote=True)}#{escape(pair_anchor(earlier, later))}'
                 heading = after[0] if after else f'Section {number}'
                 findings.append(f'<li><a href="{link}">Section {escape(number)} · {escape(heading)}</a></li>')
         from_text, to_text = escape(when(earlier)), escape(when(later))
