@@ -78,7 +78,7 @@ def build_federal(stage, tool):
             for label, edition in [('Earlier',before),('Later',after)]:
                 text = row_text(texts[edition['sections'][n]])
                 detail += f'<section><h3>{label} edition</h3><p>{h(date_label(edition))}</p><p><a href="{h(source_url(edition,n))}">Justice Canada · section {n}</a></p><details><summary>Read the full section</summary>'+''.join('<p>'+h(s)+'</p>' for s in text)+'</details></section>'
-            detail += '</div><div class="query-examples"><button type="button" id="copy">Copy comparison link</button><button type="button" id="download">Download comparison JSON</button></div><p id="action-message" role="status"></p></section>'
+            detail += '</div><div class="query-examples"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="download" disabled>Download comparison JSON</button></div><p id="action-message" role="status"></p></section>'
         else:
             detail = f'<section class="panel panel-body"><h2>What changed in section 27?</h2><p>Compare the June 17 and June 21, 2019 consolidations. The later version mentions professional secrecy of advocates and notaries and litigation privilege.</p><a href="{here}section-27/">Read the two versions of section 27</a></section>'
         desc = ('Compare dated wording of section '+n+' of Canada’s federal Privacy Act and open both Justice Canada records.' if n else 'Find selected federal Privacy Act sections by number or text. Compare official point-in-time editions and a dated Justice Canada XML consolidation.')

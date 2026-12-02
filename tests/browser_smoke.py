@@ -62,8 +62,14 @@ def main():
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal mobile overflow'
                 page.screenshot(path=str(shots/'mobile.png'),full_page=True)
+                pending = []
+                page.route('**/data/federal/privacy-act.json', lambda route: pending.append(route))
                 page.get_by_role('link', name='Federal Privacy Act section history').click()
                 page.locator('#section-query').fill('litigation privilege')
+                page.wait_for_function("document.readyState === 'complete'")
+                assert pending
+                pending.pop().continue_()
+                page.unroute('**/data/federal/privacy-act.json')
                 page.locator('#hits-status').filter(has_text='matching sections').wait_for()
                 page.get_by_role('link',name='Section 27 · Protected information',exact=False).click()
                 page.locator('#sources details').first.wait_for()

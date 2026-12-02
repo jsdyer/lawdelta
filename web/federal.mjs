@@ -72,6 +72,8 @@ if (typeof document !== 'undefined') {
       links.forEach((node,i) => {node.hidden = !matches.includes(archive.sections[i]);});
       $('#hits-status').textContent = matches.length ? matches.length+' matching sections.' : 'No match in these saved sections. Try a shorter phrase or open Justice Canada’s full Act.';
     };
+    // A visitor can type while the saved edition index is downloading.
+    $('#section-query').oninput();
     if (!number) return;
     let record;
     const earlier = $('#earlier'), later = $('#later');
