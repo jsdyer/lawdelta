@@ -6,3 +6,5 @@
 
 .search-columns[hidden]{display:none}.comparison-intro{margin:32px 0 0}.comparison-intro>p{max-width:74ch}.library-search .toolbar{margin-top:16px}#starter-records{max-width:82ch;border-top:1px solid var(--line);padding-top:14px}#starter-records p:last-child{margin-bottom:0}
 .query-examples{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 .75rem}.query-examples button{padding:.4rem .8rem;color:var(--accent);background:var(--accentlight);border:1px solid var(--line);border-radius:6px}
+
+.f-remove,.f-add{padding:.6rem .85rem;border-inline-start:4px solid;overflow-wrap:anywhere}.f-remove{background:#f9eae6;border-color:#9e3932}.f-add{background:#e3efe8;border-color:#276b58}#sources{margin:1rem 0;overflow-wrap:anywhere}#sources section{min-width:0}#sources details{margin:.6rem 0}#sources summary{cursor:pointer;font-weight:650}#section-query{display:block;width:min(100%,38rem);margin:.5rem 0}#section-links{padding-inline-start:1.5rem}#section-links li{margin:.35rem 0}body[data-section] main>h1{font-size:clamp(2.1rem,5vw,4.3rem);line-height:1.12;letter-spacing:-.04em}body[data-section] main>section{margin:1.3rem 0}body[data-section] select{max-width:100%}

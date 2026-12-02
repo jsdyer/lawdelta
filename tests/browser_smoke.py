@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -19,7 +20,7 @@ def main():
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch()
+                browser=p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
                 page=browser.new_page(viewport={'width':1280,'height':1000})
                 errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/')
@@ -61,6 +62,32 @@ def main():
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal mobile overflow'
                 page.screenshot(path=str(shots/'mobile.png'),full_page=True)
+                page.get_by_role('link', name='Federal Privacy Act section history').click()
+                page.locator('#section-query').fill('litigation privilege')
+                page.locator('#hits-status').filter(has_text='matching sections').wait_for()
+                page.get_by_role('link',name='Section 27 · Protected information',exact=False).click()
+                page.locator('#sources details').first.wait_for()
+                page.locator('#download').wait_for()
+                page.locator('#verdict').filter(has_text='Section wording changed').wait_for()
+                assert 'litigation privilege' in page.locator('#diff').inner_text()
+                before = page.locator('#earlier').input_value()
+                after = page.locator('#later').input_value()
+                assert before == '2019-06-17' and after == '2019-06-21'
+                page.locator('#copy').click()
+                page.locator('#action-message').filter(has_text='link').wait_for()
+                with page.expect_download() as download: page.locator('#download').click()
+                exported = json.loads(download.value.path().read_text())
+                assert exported['section'] == '27'
+                assert exported['earlier']['section_source'].endswith('20190617/P1TT3xt3.html#s-27')
+                assert exported['later']['through'] == '2019-07-10'
+                page.locator('#earlier').select_option(after)
+                assert 'Same section wording' in page.locator('#verdict').inner_text()
+                assert 'from=2019-06-21' in page.url
+                page.reload()
+                page.locator('#verdict').filter(has_text='Same section wording').wait_for()
+                page.locator('#later').select_option(before)
+                assert page.locator('#download').is_disabled()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors,errors
                 browser.close()
         finally: server.shutdown()

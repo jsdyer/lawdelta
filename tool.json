@@ -1,12 +1,15 @@
 {
   "id": "lawdelta",
   "title": "Law Delta",
-  "description": "Search British Columbia Acts and regulations by title. Find a section in four privacy laws, compare dated copies and open the original text on BC Laws.",
+  "description": "Search BC legislation and compare dated sections of Canada’s federal Privacy Act, with the official wording and source links for both editions.",
   "category": "explorers",
   "tags": [
     "british-columbia",
     "legislation",
-    "changes"
+    "changes",
+    "federal",
+    "privacy",
+    "legal-history"
   ],
   "icon": "gavel",
   "url": "/lawdelta/",
@@ -15,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Weekly BC Laws title catalogue plus immutable CiviX XML captures of four privacy laws. Broader title search does not imply full-text history for all laws.",
+    "detail": "BC Laws supplies the provincial catalogue and four privacy-law captures. Justice Canada supplies selected federal Privacy Act editions and the weekly checked XML consolidation.",
     "cadence": "Weekly"
   }
 }
