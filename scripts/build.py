@@ -62,6 +62,8 @@ def landing_values(root, history):
         changes = summary["change_count"]
         context += f" Compared with {earlier}, the archive records {changes:,} section or schedule changes."
     return {
+        "DESCRIPTION": ("Search British Columbia Acts and regulations by title, open official BC Laws records, "
+                        "and compare wording in BC privacy laws and Canada’s federal Privacy Act."),
         "CATALOGUE_SUMMARY": f"{total:,} catalogue records captured {catalogue_day}. Search by words in a title or catalogue path.",
         "CAPTURE_DATE": "Captured " + time_label(latest["captured_at"]),
         "CAPTURE_SUMMARY": context,
@@ -85,7 +87,7 @@ def build(root=ROOT):
         shutil.copytree(root / "data", stage / "data")
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
-        for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
+        for token, key in {"TITLE": "title", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")

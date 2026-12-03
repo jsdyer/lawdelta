@@ -70,6 +70,8 @@ def main():
                 page.locator('[data-example-query="residential tenancy"]').click()
                 page.locator('#catalogue-results a').first.wait_for()
                 assert page.locator('#catalogue-results a').count()>0
+                assert page.locator('#catalogue-results a').first.inner_text()=='Residential Tenancy Act'
+                assert page.locator('#search-matches > div:first-child #catalogue-results').count()==1
                 page.locator('#library-query').fill('')
                 page.locator('#before').select_option('')
                 page.locator('#baseline').filter(has_text='baseline').wait_for()

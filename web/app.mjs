@@ -19,13 +19,17 @@ function renderLibrarySearch(){
  $('#watch-search-date').textContent=after?'Full text in the selected later capture: '+formatDate(after.captured_at):'Waiting for a capture.';
  if(catalogue){
   const captured=catalogue.records.length.toLocaleString()+' catalogue records captured '+formatDate(catalogue.captured_at)+'. ';
-  $('#library-status').textContent=captured+(query?found.length+' title matches. '+(after?units.length+' captured section matches. Showing up to 50 in each list.':'Section search is loading.'):'Search by words in a title or catalogue path.');
+  $('#library-status').textContent=captured+(query?found.length+' catalogue matches, closest titles first. '+(after?units.length+' captured section matches. Showing up to 50 in each list.':'Section search is loading.'):'Search by words in a title or catalogue path.');
  }else if(catalogue===null){
   $('#library-status').textContent='The catalogue could not load. Clear the search for direct BC Laws links or search the captured privacy-law text.';
  }else if(query){
   $('#library-status').textContent='Searching the saved catalogue…';
  }
 
+ // Put the useful list first on narrow screens and in keyboard order.
+ const columns=$('#search-matches');
+ const first=$(found.length?'#catalogue-results':'#watch-search-results').parentElement;
+ if(columns.firstElementChild!==first)columns.prepend(first);
  $('#watch-search-results').replaceChildren();$('#catalogue-results').replaceChildren();
  for(const row of units.slice(0,50)){
   const card=el('article',null,'search-result'),button=el('button',row.unit.label+' · '+row.unit.heading,'button secondary');button.type='button';
