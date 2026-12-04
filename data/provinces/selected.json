@@ -1,0 +1,28 @@
+{
+  "reviewed": "2026-12-04",
+  "ab": ["Alberta", "Government guides. Alberta split public access and privacy into separate Acts on June 11, 2025. The private-sector Act has a different scope.", [
+    ["Access to Information Act", "https://www.alberta.ca/access-to-information-act"],
+    ["Protection of Privacy Act", "https://www.alberta.ca/about-the-protection-of-privacy-act"],
+    ["Personal Information Protection Act", "https://www.alberta.ca/personal-information-protection-act"]
+  ]],
+  "on": ["Ontario", "Selected e-Laws statutes. Use the versions tab on an Act to check historical wording and any consolidation warnings.", [
+    ["Freedom of Information and Protection of Privacy Act", "https://www.ontario.ca/laws/statute/90f31"],
+    ["Municipal Freedom of Information and Protection of Privacy Act", "https://www.ontario.ca/laws/statute/90m56"],
+    ["Personal Health Information Protection Act, 2004", "https://www.ontario.ca/laws/statute/04p03"],
+    ["Residential Tenancies Act, 2006", "https://www.ontario.ca/laws/statute/06r17"]
+  ]],
+  "pe": ["Prince Edward Island", "Selected provincial legislation pages. Follow the document links for the Acts and check each consolidation date.", [
+    ["Freedom of Information and Protection of Privacy Act", "https://www.princeedwardisland.ca/en/legislation/freedom-of-information-and-protection-of-privacy-act"],
+    ["Health Information Act", "https://www.princeedwardisland.ca/en/legislation/health-information-act"],
+    ["Residential Tenancy Act", "https://www.princeedwardisland.ca/en/legislation/residential-tenancy-act"]
+  ]],
+  "qc": ["Québec", "Selected English texts from LégisQuébec. Check the date on each PDF and consult the French text where relevant.", [
+    ["Act respecting Access to documents held by public bodies and the Protection of personal information", "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/A-2.1.pdf"],
+    ["Act respecting the protection of personal information in the private sector", "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"],
+    ["Civil Code of Québec", "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/CCQ-1991.pdf"]
+  ]],
+  "sk": ["Saskatchewan", "Selected access and privacy guides from the provincial information commissioner. Follow the links there for the legislation.", [
+    ["The Freedom of Information and Protection of Privacy Act", "https://oipc.sk.ca/legislation-main/foip/"],
+    ["The Local Authority Freedom of Information and Protection of Privacy Act", "https://oipc.sk.ca/legislation-main/la-foip/"]
+  ]]
+}

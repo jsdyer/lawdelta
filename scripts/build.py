@@ -62,8 +62,7 @@ def landing_values(root, history):
         changes = summary["change_count"]
         context += f" Compared with {earlier}, the archive records {changes:,} section or schedule changes."
     return {
-        "DESCRIPTION": ("Search British Columbia Acts and regulations by title, open official BC Laws records, "
-                        "and compare wording in BC privacy laws and Canada’s federal Privacy Act."),
+        "DESCRIPTION": "Search Canadian provincial legislation, compare selected access and privacy provisions, and trace federal Privacy Act wording across dated editions.",
         "CATALOGUE_SUMMARY": f"{total:,} catalogue records captured {catalogue_day}. Search by words in a title or catalogue path.",
         "CAPTURE_DATE": "Captured " + time_label(latest["captured_at"]),
         "CAPTURE_SUMMARY": context,
@@ -111,6 +110,8 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         build_federal(stage, tool)
+        from province_pages import build_provinces
+        build_provinces(stage, re.search(r'<p class="licence">.*?</p>',page,re.S).group())
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

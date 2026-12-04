@@ -143,6 +143,32 @@ def main():
                 base = f'http://127.0.0.1:{server.server_port}/{ROOT.name}/'
                 for javascript in [False, True]:
                     check_chart_destinations(browser, base, javascript)
+                page.goto(base+'provinces/')
+                page.locator('#count').filter(has_text='matching links').wait_for()
+                page.locator('#province').select_option('mb')
+                page.locator('#query').fill('privacy')
+                assert 'Freedom of Information' in page.locator('#matches').inner_text()
+                page.goto(base+'provinces/mb/#watch')
+                page.locator('#versions').wait_for()
+                assert page.locator('#sides del').first.inner_text()=='30'
+                page.locator('#versions select').last.select_option(index=1)
+                assert '45' in page.locator('#sides ins').inner_text()
+                page.reload()
+                page.locator('#versions').wait_for()
+                assert page.locator('#versions select').last.evaluate('s=>s.selectedIndex')==1
+                page.locator('.load-example').first.click()
+                assert '45' in page.locator('#difference ins').inner_text()
+                page.locator('#after').fill('<img src=x onerror=alert(1)>')
+                page.locator('#compare').click()
+                assert not page.locator('#difference img').count()
+                page.locator('#clear').click()
+                assert not page.locator('#before').input_value()
+                for code in ['mb','nb','ns','nl','on','ab','sk','qc','pe','bc']:
+                    page.goto(base+'provinces/'+code+'/')
+                    page.locator('#count').filter(has_text='matching links').wait_for()
+                    assert page.locator('#matches li').count()>0
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),code
+                assert not errors,errors
                 browser.close()
         finally: server.shutdown()
     print('Browser checks passed: subpath, real data, filters, export, safe text, desktop and mobile')

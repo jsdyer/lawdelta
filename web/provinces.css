@@ -1,0 +1,21 @@
+main { max-width:1080px; overflow-wrap:anywhere }
+h1 {font-size:clamp(2.3rem,6vw,4rem)}
+h2 {margin-top:1.6rem}
+li {margin:.6rem 0}
+.regions,.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.regions a,.change {background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem);border-radius:.45rem}
+.regions a {text-decoration:none;border-left:4px solid var(--accent)}
+.regions a:hover {background:var(--accentlight)}
+.regions strong,.regions span,li small {display:block}
+.regions strong {font-size:1.16rem;text-decoration:underline}
+.change {margin:1.5rem 0;scroll-margin:1rem}
+.change h2 {margin-top:.35rem}
+.pair {margin:1rem 0}
+.pair>div {padding:1rem;background:white;border-top:3px solid var(--line)}
+blockquote,.words {margin:1rem 0;font:1.18rem/1.6 Georgia,serif}
+del {background:#fce1da;color:#802514}
+ins {background:#dbf1e4;color:#144f37}
+input,select,textarea {width:100%;display:block;font:inherit;padding:.55rem;border:1px solid #80938e;background:white}
+button {margin:.3rem .25rem .3rem 0}
+textarea:focus-visible {outline:3px solid #b78b12}
+@media(max-width:650px){.regions,.pair{grid-template-columns:1fr}.masthead{flex-wrap:wrap}}

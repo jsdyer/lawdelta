@@ -1,0 +1,51 @@
+[
+  {
+    "code":"mb","id":"response","title":"How long did the Act allow for a response?",
+    "law":"Freedom of Information and Protection of Privacy Act · s. 11(1)",
+    "before":["January 1, 2020 to December 31, 2021","in writing within 30 days after receiving it unless","https://web2.gov.mb.ca/laws/statutes/archive/f175(2021-12-31)e.php?df=2020-01-01#11"],
+    "after":["January 1 to February 25, 2022","in writing within 45 days after receiving it unless","https://web2.gov.mb.ca/laws/statutes/archive/f175(2022-02-25)e.php?df=2022-01-01#11"],
+    "note":"The reasonable-efforts provision changed from 30 to 45 days. Both versions refer to extensions and transfers. The effect of missing the period is addressed separately in subsection (2)."
+  },
+  {
+    "code":"mb","id":"extension","title":"Did legal advice appear in the extension clause?",
+    "law":"Freedom of Information and Protection of Privacy Act · s. 15(1)(c)",
+    "before":["January 1, 2020 to December 31, 2021","another public body before deciding","https://web2.gov.mb.ca/laws/statutes/archive/f175(2021-12-31)e.php?df=2020-01-01#15"],
+    "after":["January 1 to February 25, 2022","another public body, or to obtain legal advice, before deciding","https://web2.gov.mb.ca/laws/statutes/archive/f175(2022-02-25)e.php?df=2022-01-01#15"],
+    "note":"The later clause expressly mentions obtaining legal advice among the reasons for extending a response period. Read the opening words and remaining clauses for the conditions."
+  },
+  {
+    "code":"ns","id":"response","title":"When does the wording switch to business days?",
+    "law":"Freedom of Information and Protection of Privacy Act · 1993 Act s. 7(2) and 2025 Act s. 20(1)(a)",
+    "before":["1993 chapter 5, as amended · PDF page 14","within thirty days after the application is received","https://nslegislature.ca/sites/default/files/legc/statutes/freedom%20of%20information%20and%20protection%20of%20privacy.pdf#page=14"],
+    "after":["2025 chapter 13, as enacted · PDF page 15","within 30 business days after receipt of the access request","https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2025%20Fall/c013.pdf#page=15"],
+    "note":"These are different Acts with the same short title. At review, the Assembly index listed April 1, 2027 for the replacement to take effect. Check commencement before relying on it. The earlier provision also refers to application requirements. The replacement includes exceptions and periods excluded from the calculation."
+  },
+  {
+    "code":"nb","id":"nonresponse","title":"What changed in the failure-to-respond clause?",
+    "law":"Right to Information and Protection of Privacy Act · s. 11(2)",
+    "before":["Wording removed by 2017 chapter 31, s. 12(b)","30 day period","https://laws.gnb.ca/en/document/as/2017,%20c.31#se:12"],
+    "after":["Replacement wording in the consolidation current to January 1, 2024","period of 30 business days","https://laws.gnb.ca/en/document/cs/R-10.6#se:11-ss:2"],
+    "note":"The amending Act quotes both phrases. The consolidated subsection deals with when silence counts as refusal and also mentions an extended period. The year of the amendment alone does not establish commencement."
+  },
+  {
+    "code":"nb","id":"extension","title":"Did the extension wording change too?",
+    "law":"Right to Information and Protection of Privacy Act · s. 11(3)",
+    "before":["Wording removed by 2017 chapter 31, s. 12(c)(i)","30 days","https://laws.gnb.ca/en/document/as/2017,%20c.31#se:12"],
+    "after":["Replacement wording in the consolidation current to January 1, 2024","30 business days","https://laws.gnb.ca/en/document/cs/R-10.6#se:11-ss:3"],
+    "note":"This phrase concerns the additional period described in subsection (3). Read the listed grounds and subsection (4) for longer extensions."
+  },
+  {
+    "code":"nl","id":"schools","title":"Which Schools Act provision does the schedule cite?",
+    "law":"Access to Information and Protection of Privacy Act, 2015 · Schedule A, paragraph (q)",
+    "before":["2015 annual statute · Schedule A","section 12 and subsection 62(2) of the Schools Act, 1997","https://www.assembly.nl.ca/Legislation/sr/annualstatutes/2015/a01-2.c15.htm"],
+    "after":["January 1 to December 31, 2024 · Schedule A","section 12 and subsection 96.2(2) of the Schools Act, 1997","https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pita01-2.20241231.htm"],
+    "note":"The second cross-reference changed. Search the page for Schools Act and go to Schedule A near the end. Read the referenced provisions to understand their effect. The Assembly labels the point-in-time copy unofficial."
+  },
+  {
+    "code":"on","id":"notice","title":"How did the third-party notice period change?",
+    "law":"Freedom of Information and Protection of Privacy Act · s. 28(3)",
+    "before":["July 31 to December 3, 2023 · e-Laws version 53","within thirty days after the request for access is received","https://www.ontario.ca/laws/statute/90f31/v53"],
+    "after":["Consolidation starting September 15, 2026 at review","within 30 business days after the request for access is received","https://www.ontario.ca/laws/statute/90f31"],
+    "note":"This is the notice under subsection (1). The provision also addresses extensions. Search for Time for notice. Ontario flags unincorporated retroactive provisions in the older consolidation. The later link follows the latest text, so use Versions to return to the stated period."
+  }
+]

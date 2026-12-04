@@ -49,6 +49,22 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_province_pages_are_linked_and_crawlable(self):
+        build(self.root)
+        dist = self.root / "dist"
+        sitemap = (dist / "sitemap.xml").read_text()
+        index = json.loads((dist / "provinces/titles.json").read_text())
+        self.assertEqual(set(index), set("ab bc mb nb nl ns on pe qc sk".split()))
+        for code in index:
+            page = (dist / "provinces" / code / "index.html").read_text()
+            url = f"https://coolcode.ca/lawdelta/provinces/{code}/"
+            self.assertIn(url, sitemap)
+            self.assertIn(f'rel="canonical" href="{url}"', page)
+            self.assertIn("THESE MATERIALS ARE NOT AN OFFICIAL VERSION", page)
+        mb = (dist / "provinces/mb/index.html").read_text()
+        self.assertIn("<del>30</del>", mb)
+        self.assertIn("<ins>45</ins>", mb)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

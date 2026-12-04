@@ -1,0 +1,13 @@
+{
+  "law": "Right to Information and Protection of Privacy Act · s. 11(1)",
+  "checked_at": "2026-12-04T20:54:57+00:00",
+  "checked_sha256": "03e393b910e5b863ef6ecfbe63d9d1a8752665cafdf32e4d54e2e7e4e28efaff",
+  "versions": [
+    {
+      "observed": "2026-12-04T20:54:57+00:00",
+      "text": "for access to a record within 30 business days after receiving the request unless",
+      "url": "https://laws.gnb.ca/en/document/cs/R-10.6#se:11-ss:1",
+      "sha256": "03e393b910e5b863ef6ecfbe63d9d1a8752665cafdf32e4d54e2e7e4e28efaff"
+    }
+  ]
+}

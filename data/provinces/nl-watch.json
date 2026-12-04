@@ -1,0 +1,13 @@
+{
+  "law": "Access to Information and Protection of Privacy Act, 2015 · s. 16(1)",
+  "checked_at": "2026-12-04T20:54:57+00:00",
+  "checked_sha256": "5a19219709242f2075abb5a97eafe451ba3e8a3ab3604e59e3762059c921f132",
+  "versions": [
+    {
+      "observed": "2026-12-04T20:54:57+00:00",
+      "text": "not more than 20 business days after receiving it",
+      "url": "https://www.assembly.nl.ca/Legislation/sr/statutes/a01-2.htm",
+      "sha256": "5a19219709242f2075abb5a97eafe451ba3e8a3ab3604e59e3762059c921f132"
+    }
+  ]
+}

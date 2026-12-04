@@ -1,0 +1,13 @@
+{
+  "law": "Freedom of Information and Protection of Privacy Act · 1993 Act, s. 7(2)",
+  "checked_at": "2026-12-04T20:54:57+00:00",
+  "checked_sha256": "48b04f838f1a05832367e35d3108d9534298fa19fe0b75c152d72f7b3a774915",
+  "versions": [
+    {
+      "observed": "2026-12-04T20:54:57+00:00",
+      "text": "within thirty days after the application is received",
+      "url": "https://nslegislature.ca/sites/default/files/legc/statutes%20HTML/freedom%20of%20information%20and%20protection%20of%20privacy.htm",
+      "sha256": "48b04f838f1a05832367e35d3108d9534298fa19fe0b75c152d72f7b3a774915"
+    }
+  ]
+}

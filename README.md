@@ -1,10 +1,29 @@
 # Law Delta
 
-A static reading room for selected federal Privacy Act sections and dated captures of four British Columbia privacy laws. It compares section and schedule text across captures from the official BC Laws CiviX XML API. Runs at `https://coolcode.ca/lawdelta/`; all browser filtering and comparison stays local.
+[Law Delta](https://coolcode.ca/lawdelta/) searches provincial legislation and compares selected wording. The [province finder](https://coolcode.ca/lawdelta/provinces/) explains what each collection covers.
 
 <!-- coolcode:guide -->
-Open the federal Privacy Act edition chart and choose a pair of dates to see which saved sections have different wording. Each highlighted section opens that exact comparison. Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates. In the separate federal Privacy Act collection, search seven numbered sections, choose two Justice Canada editions, and open the official sources for both. The section 27 guide compares the June 17 and June 21, 2019 consolidations. Share the exact selection or export its wording, section links and capture receipts.
+Open Manitoba’s response comparison to see 30 days change to 45 in section 11. In Nova Scotia, compare the 1993 Act with the replacement and check its commencement date. Five provinces have searchable indexes and the other five have selected sources. Paste any two passages into the local editor to mark changed words. The BC watchlist compares full sections of four privacy laws. The federal Privacy Act chart links directly to dated comparisons such as section 27 in June 2019.
 <!-- /coolcode:guide -->
+
+## Provincial coverage
+
+The [province finder](https://coolcode.ca/lawdelta/provinces/) searches title words across all ten provinces. It includes BC catalogue metadata and English links drawn from four more official indexes. Each source has different inclusion rules. Counts refer to indexed links. A search miss cannot establish that a law is absent or repealed.
+
+| Province | Title source | Weekly response excerpt |
+| --- | --- | --- |
+| [Manitoba](https://coolcode.ca/lawdelta/provinces/mb/#watch) | Continuing consolidation, English Act links | Freedom of Information and Protection of Privacy Act, s. 11(1) |
+| [New Brunswick](https://coolcode.ca/lawdelta/provinces/nb/#watch) | Consolidated statutes, alphabetical pages | Right to Information and Protection of Privacy Act, s. 11(1) |
+| [Newfoundland and Labrador](https://coolcode.ca/lawdelta/provinces/nl/#watch) | Assembly statute title links | Access to Information and Protection of Privacy Act, 2015, s. 16(1) |
+| [Nova Scotia](https://coolcode.ca/lawdelta/provinces/ns/#watch) | Assembly public statute PDF links | 1993 Freedom of Information and Protection of Privacy Act, s. 7(2) |
+
+Alberta, Ontario, Prince Edward Island, Québec and Saskatchewan have a smaller hand-selected set of legislation or government and commissioner guides. Ontario also has a worked third-party notice comparison. The seven worked examples in `data/provinces/changes.json` quote short English excerpts. Their links identify official publishers, annual statutes, historical versions or consolidations. Some publishers mark particular versions unofficial. Live links can advance. Always check the full source, exceptions, transitional provisions and commencement. This is an independent reading aid.
+
+The existing weekly catalogue command also runs `scripts/provinces.py` and `scripts/provision_watch.py`. Each can run separately. Title snapshots retain source page hashes and additions and absences since the preceding successful check. A link change can come from a renamed or moved page. Each excerpt monitor checks only a short anchored phrase. Changes elsewhere in the section can go undetected. The first successful read establishes a baseline. Later distinct phrases retain the observation time and source hash. The latest check time advances even on a match. A parser or fetch failure warns and leaves that source’s previous dated file intact. Check each `data/provinces/{code}.json` and `{code}-watch.json` individually via `checked_at`. Monitor the Nova Scotia transition and review the watched document when the replacement takes effect. At the December 4, 2026 review the Assembly listed April 1, 2027.
+
+The source selector combines selected historical or enacted phrases with observations. The dates have separate meanings. A matching phrase does not imply identical laws. The local comparison editor ignores whitespace, marks word differences, and asks for shorter passages above its browser processing limit. Pasted text stays in the tab. Only the source pair selector creates a shareable comparison URL.
+
+## British Columbia search
 
 BC catalogue results put exact titles first, then the same title ending in Act, other title prefixes, other title matches and catalogue path matches. Ties retain source order. Check the year, chapter and official source before choosing between editions. Full-text section matches come from the four-document BC watchlist.
 
@@ -67,7 +86,7 @@ Filters and CSV export run in tab memory. No pasted legal text is uploaded; the 
 
 These materials contain information that has been derived from information originally made available by the Province of British Columbia at: http://www.bclaws.gov.bc.ca and this information is being used in accordance with the King's Printer Licence – British Columbia available at: https://www.bclaws.gov.bc.ca/standards/Licence.html. They have not, however, been produced in affiliation with, or with the endorsement of, the Province of British Columbia and THESE MATERIALS ARE NOT AN OFFICIAL VERSION.
 
-Software: MIT. Legislative data: King's Printer Licence – British Columbia (v1.1), not the Open Government Licence. The mandatory attribution also appears prominently in the app. No provincial logo or endorsement is claimed.
+Software: MIT. BC legislative data: King's Printer Licence – British Columbia (v1.1), not the Open Government Licence. The mandatory attribution also appears prominently in the app. No provincial logo or endorsement is claimed.
 
 
 ## Added browser workflow

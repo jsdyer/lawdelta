@@ -1,7 +1,7 @@
 {
   "id": "lawdelta",
   "title": "Law Delta",
-  "description": "Search BC legislation and compare dated sections of Canada’s federal Privacy Act, with the official wording and source links for both editions.",
+  "description": "Search provincial legislation, compare dated access and privacy provisions, or highlight wording changes between two sections of your own.",
   "category": "explorers",
   "tags": [
     "british-columbia",
@@ -9,7 +9,13 @@
     "changes",
     "federal",
     "privacy",
-    "legal-history"
+    "legal-history",
+    "Manitoba",
+    "New Brunswick",
+    "Nova Scotia",
+    "Newfoundland and Labrador",
+    "Ontario",
+    "provincial law"
   ],
   "icon": "gavel",
   "url": "/lawdelta/",
@@ -18,7 +24,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "BC Laws supplies the provincial catalogue and four privacy-law captures. Justice Canada supplies selected federal Privacy Act editions and the weekly checked XML consolidation.",
+    "detail": "Weekly checks cover five provincial indexes, four BC privacy laws, four short provincial access excerpts and federal Privacy Act XML. Five other provinces have selected links.",
     "cadence": "Weekly"
   }
 }

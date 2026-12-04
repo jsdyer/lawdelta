@@ -1,0 +1,13 @@
+{
+  "law": "Freedom of Information and Protection of Privacy Act · s. 11(1)",
+  "checked_at": "2026-12-04T20:54:57+00:00",
+  "checked_sha256": "c17e25a650c70532279d336ca6eb16b1469bfe4981af456f0f4e641ff2ac97a1",
+  "versions": [
+    {
+      "observed": "2026-12-04T20:54:57+00:00",
+      "text": "in writing within 45 days after receiving it unless",
+      "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/f175.php#11",
+      "sha256": "c17e25a650c70532279d336ca6eb16b1469bfe4981af456f0f4e641ff2ac97a1"
+    }
+  ]
+}

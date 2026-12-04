@@ -116,3 +116,8 @@ def collect(root=ROOT):
 if __name__ == '__main__':
     try: collect()
     except Exception as exc: raise SystemExit('Catalogue refresh failed; previous catalogue retained: '+str(exc))
+    # Each additional title index retains its own last successful check.
+    from provinces import refresh
+    refresh()
+    import provision_watch
+    provision_watch.refresh()
