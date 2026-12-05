@@ -10,6 +10,28 @@ async function load(){const ticket=++token;const ai=Number($('#after').value),bv
 $('#search').addEventListener('input',render);$('#change-filter').addEventListener('change',render);$('#before').addEventListener('change',()=>load().catch(fail));$('#after').addEventListener('change',()=>load().catch(fail));$('#export').addEventListener('click',()=>current&&download(unitCSV(visible,current.title,before?.captured_at,after.captured_at),'lawdelta-sections.csv'));
 
 
+// Append in batches so every result is reachable even for broad searches.
+function listMatches(container, rows, makeCard) {
+ container.replaceChildren();
+ container.scrollTop=0;
+ let shown=0;
+ const more=el('button', '', 'button secondary');
+ more.type='button';
+ function append(focus) {
+  more.remove();
+  const batch=rows.slice(shown,shown+25).map(makeCard);
+  container.append(...batch);
+  shown+=batch.length;
+  if (shown<rows.length) {
+   more.textContent='Show '+Math.min(25,rows.length-shown)+' more ('+shown+' of '+rows.length+')';
+   container.append(more);
+  }
+  if (focus) batch[0]?.querySelector('a,button')?.focus();
+ }
+ more.addEventListener('click',()=>append(true));
+ append(false);
+}
+
 function renderLibrarySearch(){
  const query=$('#library-query').value.trim();
  $('#starter-records').hidden=Boolean(query);
@@ -19,7 +41,7 @@ function renderLibrarySearch(){
  $('#watch-search-date').textContent=after?'Full text in the selected later capture: '+formatDate(after.captured_at):'Waiting for a capture.';
  if(catalogue){
   const captured=catalogue.records.length.toLocaleString()+' catalogue records captured '+formatDate(catalogue.captured_at)+'. ';
-  $('#library-status').textContent=captured+(query?found.length+' catalogue matches, closest titles first. '+(after?units.length+' captured section matches. Showing up to 50 in each list.':'Section search is loading.'):'Search by words in a title or catalogue path.');
+  $('#library-status').textContent=captured+(query?found.length+' catalogue matches, closest titles first. '+(after?units.length+' captured section matches.':'Section search is loading.'):'Search by words in a title or catalogue path.');
  }else if(catalogue===null){
   $('#library-status').textContent='The catalogue could not load. Clear the search for direct BC Laws links or search the captured privacy-law text.';
  }else if(query){
@@ -30,13 +52,12 @@ function renderLibrarySearch(){
  const columns=$('#search-matches');
  const first=$(found.length?'#catalogue-results':'#watch-search-results').parentElement;
  if(columns.firstElementChild!==first)columns.prepend(first);
- $('#watch-search-results').replaceChildren();$('#catalogue-results').replaceChildren();
- for(const row of units.slice(0,50)){
+ listMatches($('#watch-search-results'),units,row=>{
   const card=el('article',null,'search-result'),button=el('button',row.unit.label+' · '+row.unit.heading,'button secondary');button.type='button';
   button.addEventListener('click',()=>{selected=row.document;$('#search').value=row.unit.label;$('#change-filter').value='all';render();const index=visible.findIndex(u=>u.key===row.unit.key);const details=$('#units').children[index];if(details){details.open=true;details.scrollIntoView({block:'center'});details.querySelector('summary')?.focus();}});
-  card.append(el('strong',row.title),button,el('p',row.unit.text.slice(0,240)+(row.unit.text.length>240?'…':''),'small'));$('#watch-search-results').append(card);
- }
- for(const row of found.slice(0,50)){const card=el('article',null,'search-result');card.append(link(row.title,row.url),el('p',row.kind+' · '+row.location,'small muted'));$('#catalogue-results').append(card);}
+  card.append(el('strong',row.title),button,el('p',row.unit.text.slice(0,240)+(row.unit.text.length>240?'…':''),'small'));return card;
+ });
+ listMatches($('#catalogue-results'),found,row=>{const card=el('article',null,'search-result');card.append(link(row.title,row.url),el('p',row.kind+' · '+row.location,'small muted'));return card;});
  if(query&&!units.length)$('#watch-search-results').append(el('p','No text matches in this four-law capture.','small'));
  if(query&&!found.length)$('#catalogue-results').append(el('p','No catalogue matches. Try fewer title words.','small'));
 }

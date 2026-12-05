@@ -72,6 +72,10 @@ def main():
                 assert page.locator('#catalogue-results a').count()>0
                 assert page.locator('#catalogue-results a').first.inner_text()=='Residential Tenancy Act'
                 assert page.locator('#search-matches > div:first-child #catalogue-results').count()==1
+                page.locator('#library-query').fill('act')
+                page.locator('#catalogue-results button').click()
+                assert page.locator('#catalogue-results article').count()==50
+                assert page.locator('#catalogue-results article a').nth(25).evaluate('a=>a===document.activeElement')
                 page.locator('#library-query').fill('')
                 page.locator('#before').select_option('')
                 page.locator('#baseline').filter(has_text='baseline').wait_for()
@@ -82,7 +86,7 @@ def main():
                 assert page.locator('#units details').count()>0
                 page.locator('#search').fill('<img src=x onerror=alert(1)>')
                 assert page.locator('#units details').count()==0
-                assert page.locator('img').count()==0
+                assert page.locator('main img').count()==0
                 page.locator('#search').fill('')
                 page.locator('#change-filter').select_option('changed')
                 assert 'No units match' in page.locator('#units').inner_text()

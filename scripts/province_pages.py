@@ -145,9 +145,9 @@ def build_provinces(stage,licence):
         page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(title)} · Law Delta</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{h(title)}"><meta property="og:url" content="{url}"><meta property="og:description" content="{h(desc)}">
-<link rel="stylesheet" href="{root}style.css"><link rel="stylesheet" href="{root}provinces.css"><script type="module" src="{root}provinces.mjs"></script>
+<meta name="theme-color" content="#203c88"><link rel="icon" type="image/svg+xml" href="{root}delta.svg"><link rel="stylesheet" href="{root}style.css"><link rel="stylesheet" href="{root}provinces.css"><script type="module" src="{root}provinces.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="lawdelta" data-index="{prefix}titles.json" data-base="{prefix}">
-<header><div class="masthead"><a class="brand" href="{root}">Law Delta</a><nav>{anchor(prefix,'All provinces')} · {anchor(root+'federal/privacy-act/','Federal Privacy Act')} · <a href="/">CoolCode</a></nav></div></header>
+<header><div class="masthead"><a class="brand" href="{root}"><img src="{root}delta.svg" width="40" height="40" alt="">Law Delta</a><nav>{anchor(prefix,'All provinces')} · {anchor(root+'federal/privacy-act/','Federal Privacy Act')} · <a href="/">CoolCode</a></nav></div></header>
 <main><p class="eyebrow">PROVINCIAL LEGISLATION / LAW DELTA</p><h1>{h(title)}</h1>{lead}
 <section class="change" id="finder"><h2>Search provincial titles</h2>
 <p>Search words in titles. Results include official guides where marked. A missing title may fall outside the collection. Check the source for amendments, repeals and dates.</p>
