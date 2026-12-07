@@ -107,6 +107,22 @@ def build_federal(stage, tool):
             detail = ''.join(panels)
         else:
             detail = edition_chart(archive) + f'<section class="panel panel-body"><h2>What changed in section 27?</h2><p>Compare the June 17 and June 21, 2019 consolidations. The later version mentions professional secrecy of advocates and notaries and litigation privilege.</p><a href="{here}section-27/">Read the two versions of section 27</a></section>'
+        if n in (None, '27', '72'):
+            trails = {
+                '27': ('49', 'Parliament replaced the heading and section on privilege. Look for the references to professional secrecy and litigation privilege.'),
+                '72': ('55', 'Parliament revised the annual reporting provisions. Read both parts of the amendment, including the added subsection.'),
+            }
+            detail += '<section class="panel panel-body"><h2>Follow the 2019 amendment</h2>'
+            for number, (amending, note) in trails.items():
+                if n is not None and n != number:
+                    continue
+                detail += (f'<p><a href="{here}section-{number}/">Privacy Act section {number}</a> · '
+                           f'<a href="https://laws.justice.gc.ca/eng/AnnualStatutes/2019_18/page-8.html">S.C. 2019, chapter 18, section {amending}</a>. '
+                           f'{note} <a href="{LAW}section-{number}.html">Check the current section and its amendment notes</a>.</p>')
+            detail += ('<p>For the published Act, open <a href="https://gazette.gc.ca/rp-pr/p3/2019/index-eng.html">Canada Gazette, Part III, volume 42</a>, '
+                       'number 1, chapter 18 (<a href="https://gazette.gc.ca/rp-pr/p3/2019/g3-04201.pdf">collected Acts, PDF, 16 MB</a>). '
+                       'These links explain the 2019 changes only. For another date pair, check the amendment notes and commencement provisions. '
+                       'The Gazette publication date, royal assent and the effective date can differ.</p></section>')
         desc = (f'{heading}. Compare section {n} of Canada’s Privacy Act across dated Justice Canada editions, read the wording and open the original sources.'
                 if n else 'See which federal Privacy Act sections changed between saved editions. Explore the wording chart, compare two versions and open the official Justice Canada sources.')
         page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

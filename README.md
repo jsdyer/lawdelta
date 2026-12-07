@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Open Manitoba’s response comparison to see 30 days change to 45 in section 11. In Nova Scotia, compare the 1993 Act with the replacement and check its commencement date. Five provinces have searchable indexes and the other five have selected sources. Paste any two passages into the local editor to mark changed words. The BC watchlist compares full sections of four privacy laws. The federal Privacy Act chart links directly to dated comparisons such as section 27 in June 2019.
+Follow the 2019 amendments to Privacy Act sections 27 and 72 through the annual statute and Canada Gazette, Part III.
 <!-- /coolcode:guide -->
 
 ## Provincial coverage
@@ -102,3 +103,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 The separate schedule guard remains a mitigation, not a scheduling guarantee. The independent [CoolCode refresh watchdog](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/README.md) is maintained in GitHub and uses the generated workflow and freshness registry; do not maintain another target list here. Using it requires installation on a Linux server and GitHub credentials with access to this repository. A generated target does not prove that a private server has adopted it; verify the installed service's report. The guard does not collect data, create dummy commits or change source/check timestamps. Successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+The two reviewed statutory links stay labelled 2019 when readers switch date pairs. Check the annual statute and commencement provisions before adding another instrument.
