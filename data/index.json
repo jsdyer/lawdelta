@@ -1,7 +1,7 @@
 {
   "baseline": false,
-  "capture_count": 7,
-  "captured_at": "2026-12-21T06:22:34Z",
+  "capture_count": 8,
+  "captured_at": "2026-12-21T10:32:33Z",
   "change_count": 0,
   "coverage": "Two BC privacy Acts and their regulations; section and schedule text only, captured snapshots rather than complete legislative history.",
   "document_count": 4,
@@ -36,7 +36,7 @@
     }
   ],
   "history_url": "./manifest.json",
-  "latest": "history/2026-12-21T062234Z.json",
+  "latest": "history/2026-12-21T103233Z.json",
   "licence_url": "https://www.bclaws.gov.bc.ca/standards/Licence.html",
   "record_count": 207,
   "schema_version": 1,
