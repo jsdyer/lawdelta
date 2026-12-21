@@ -7,6 +7,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from urllib.error import HTTPError
 from archive import canonical, digest, fetch, manifest, save, timestamp, utcnow
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,16 @@ def diff_units(before, after):
         if state: changes.append({'key':key,'state':state,'label':(b or a)['label'],'heading':(b or a)['heading']})
     return {'state':'changed' if changes else 'unchanged', **{s:sum(c['state']==s for c in changes) for s in ['added','removed','changed']},'changes':changes}
 
+def fetch_document(spec):
+    url=BASE+spec['document_id']+'/xml'
+    for attempt in range(3):
+        try:
+            return fetch(url,'lawdelta')
+        except HTTPError as error:
+            if error.code not in (502,503,504) or attempt == 2:
+                raise RuntimeError(f"BC Laws {spec['id']} returned HTTP {error.code}") from error
+            time.sleep(2**(attempt+1))
+
 def collect(root=ROOT):
     existing=manifest(root)
     previous=json.loads((root/'data'/existing['captures'][-1]['path']).read_text()) if existing['captures'] else None
@@ -109,8 +120,7 @@ def collect(root=ROOT):
     # disallows generic crawlers; this collector does not crawl or discover links.
     for i,spec in enumerate(DOCUMENTS):
         if i: time.sleep(2)
-        url=BASE+spec['document_id']+'/xml'
-        raw,meta=fetch(url,'lawdelta')
+        raw,meta=fetch_document(spec)
         doc=parse_xml(raw,spec)
         doc['retrieved_at']=meta['retrieved_at'];doc['raw_sha256']=meta['sha256'];doc['changes']=diff_units(prev.get(spec['id']),doc)
         staged.append((raw,'xml',meta));docs.append(doc)

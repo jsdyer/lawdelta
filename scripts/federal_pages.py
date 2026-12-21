@@ -3,7 +3,7 @@ import difflib
 from html import escape as h
 import json
 
-from federal import LAW, XML
+from federal import LAW, XML, JUSTICE_REPOSITORY
 from edition_chart import edition_chart, pair_anchor, when, wording
 
 
@@ -73,6 +73,8 @@ def build_federal(stage, tool):
     coverage = (f"{len(archive['sections'])} selected English-language sections in {len(es)} saved editions. "
                 f"Historical editions have a Justice Canada date range. The saved XML consolidation is current to {latest['current_to']}. "
                 f"XML checked {archive['checked_at'][:10]} (UTC).")
+    if archive.get('xml_checked_url') == JUSTICE_REPOSITORY:
+        coverage += ' The last check used Justice Canada’s public GitHub XML archive.'
     for n in [None, *archive['sections']]:
         here = './' if n is None else '../'
         assets = '../../' if n is None else '../../../'

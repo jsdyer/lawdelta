@@ -7,6 +7,27 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from federal import ROOT, SECTIONS, digest, xml_edition, append_edition, historical_edition, PrintedParagraphs
 
 class FederalHistory(unittest.TestCase):
+    def test_justice_xml_fallback_records_the_actual_source_without_duplicate_editions(self):
+        from unittest.mock import patch, call
+        from urllib.error import HTTPError
+        from xml.etree.ElementTree import ParseError
+        from federal import current_xml, XML, JUSTICE_REPOSITORY
+        folder = ROOT / 'data/federal'
+        article = json.loads((folder / 'privacy-act.json').read_text())
+        raw = gzip.decompress((folder / 'xml' / (article['xml_checked_sha256'] + '.xml.gz')).read_bytes())
+        with patch('federal.fetch',side_effect=[HTTPError(XML,403,'',{},None),raw]) as read:
+            self.assertEqual(current_xml(), (raw,JUSTICE_REPOSITORY))
+            self.assertEqual(read.call_args_list,[call(XML),call(JUSTICE_REPOSITORY)])
+        with patch('federal.fetch',return_value=b'bad') as read:
+            with self.assertRaises(ParseError):
+                xml_edition(*current_xml())
+            read.assert_called_once_with(XML)
+        archive = dict(editions=[],texts={})
+        append_edition(archive,raw,'first',xml_edition,JUSTICE_REPOSITORY)
+        append_edition(archive,raw,'second',xml_edition,XML)
+        self.assertEqual(len(archive['editions']),1)
+        self.assertEqual(archive['editions'][0]['source'],JUSTICE_REPOSITORY)
+
     def test_published_xml_reproduces_its_date_and_selected_text(self):
         path = ROOT/'data/federal'
         a = json.loads((path/'privacy-act.json').read_text())

@@ -125,6 +125,33 @@
    },
    "sha256": "b2c5b9d08d211b9255ef0b8525b281112bf935a490bf5d5dcc71b266d9bcdc07",
    "retrieved_at": "2026-12-02T06:56:23+00:00"
+  },
+  {
+   "id": "xml-2026-11-29",
+   "kind": "xml",
+   "current_to": "2026-11-29",
+   "source": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-21.xml",
+   "act_last_amended": "2026-11-19",
+   "section_last_amended": {
+    "4": "2002-12-31",
+    "6": "2002-12-31",
+    "8": "2023-09-01",
+    "12": "2002-12-31",
+    "27": "2019-06-21",
+    "69": "2013-12-12",
+    "72": "2019-06-21"
+   },
+   "sections": {
+    "4": "d89d0dfc6b05e140ae62034f4ef2785cd85aec485a91d4bd802b9409d8a1dd70",
+    "6": "03d2c1742b630858e2f582d0c280db54d11287fe6e1f351fee2c55738b7dd449",
+    "8": "bbe43de74ddddd21209a0b745daf6cef3d54a5ddbc632ca7fbb11536605b6425",
+    "12": "5b059bbd5ab1f119cd3ea54cb6b63afb0e0be7ecbdc5637da6a402beac9f6740",
+    "27": "98998f64241f9102af187b266cb12b066220a64caa6098976c56e89341a0cd11",
+    "69": "a5bcbc4dccfe33074c7e94c783675257c132ed7084e1b211b86082474bf88792",
+    "72": "65d2852b7455b0ff61855dea47a2af649c346f05c400770a694fabe40e36e926"
+   },
+   "sha256": "0aa81ccab3228aa0bd6f0a1badcafbde688dd19305649ced78c126321b8797d0",
+   "retrieved_at": "2026-12-21T02:35:17+00:00"
   }
  ],
  "texts": {
@@ -979,8 +1006,9 @@
    ]
   ]
  },
- "checked_at": "2026-12-07T22:09:57+00:00",
- "xml_checked_sha256": "b2c5b9d08d211b9255ef0b8525b281112bf935a490bf5d5dcc71b266d9bcdc07",
- "latest_xml_id": "xml-2026-10-19",
- "xml_current_to": "2026-10-19"
+ "checked_at": "2026-12-21T02:35:17+00:00",
+ "xml_checked_sha256": "0aa81ccab3228aa0bd6f0a1badcafbde688dd19305649ced78c126321b8797d0",
+ "latest_xml_id": "xml-2026-11-29",
+ "xml_current_to": "2026-11-29",
+ "xml_checked_url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-21.xml"
 }

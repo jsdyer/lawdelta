@@ -22,6 +22,20 @@ class ParserTests(unittest.TestCase):
     def test_rejects_html_and_entity_payloads(self):
         for raw in [b'<html><body>TOC</body></html>',b'<!DOCTYPE x [<!ENTITY bad "bad">]><act/>']:
             with self.assertRaises(ValueError):parse_xml(raw,DOCUMENTS[0])
+    def test_transient_gateway_retry_is_bounded_and_never_retries_denial(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from collect import fetch_document
+        with patch('collect.fetch') as fetch, patch('collect.time.sleep') as wait:
+            fetch.side_effect=[HTTPError('u',502,'',{},None), (b'xml',{})]
+            self.assertEqual(fetch_document(DOCUMENTS[0]), (b'xml',{}))
+            wait.assert_called_once_with(2)
+            for code,count in [(503,3),(403,1)]:
+                fetch.reset_mock()
+                fetch.side_effect=HTTPError('u',code,'',{},None)
+                with self.assertRaisesRegex(RuntimeError, f'foippa returned HTTP {code}'):
+                    fetch_document(DOCUMENTS[0])
+                self.assertEqual(fetch.call_count,count)
     def test_initial_capture_does_not_claim_additions(self):
         diff=diff_units(None,self.capture['documents'][0]);self.assertEqual(diff['state'],'baseline');self.assertEqual(diff['added'],0);self.assertEqual(diff['changes'],[])
     def test_section_changes_do_not_depend_on_xml_generated_ids(self):
