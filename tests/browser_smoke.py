@@ -66,7 +66,22 @@ def main():
                 page.locator('#library-status').filter(has_text='catalogue records').wait_for()
                 page.locator('[data-example-query=consent]').click()
                 page.locator('#watch-search-results article').first.wait_for()
-                assert page.locator('#watch-search-results article').count()>0
+                assert page.locator('#watch-search-results article').count()>1
+                page.locator('#jump-sections').click()
+                hit=page.locator('#watch-search-results article button')
+                assert hit.first.evaluate('b=>b===document.activeElement')
+                hit.first.click()
+                assert page.locator('#units details[open]').count()==1
+                assert page.locator('#prev-match').is_disabled()
+                page.locator('#next-match').click()
+                assert 'match 2 of' in page.locator('#match-place').inner_text()
+                assert page.locator('#units details').count()==1
+                page.locator('#to-results').click()
+                assert hit.nth(1).evaluate('b=>b===document.activeElement')
+                assert page.locator('#search').input_value()==''
+                assert page.locator('.reader').is_hidden()
+                page.locator('#reset-query').click()
+                assert page.locator('#library-query').input_value()==''
                 page.locator('[data-example-query="residential tenancy"]').click()
                 page.locator('#catalogue-results a').first.wait_for()
                 assert page.locator('#catalogue-results a').count()>0
